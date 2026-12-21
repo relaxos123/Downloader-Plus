@@ -1,0 +1,14 @@
+<resources>
+    <string name="menu">Menu ▾</string>
+    <string name="hint">Paste a video link</string>
+    <string name="paste">Paste</string>
+    <string name="clear">Clear</string>
+    <string name="history">History</string>
+    <string name="format">Format</string>
+    <string name="sound">Audio (MP3)</string>
+    <string name="download">Download</string>
+    <string name="play">▶   Play video</string>
+    <string name="change">Change folder</string>
+    <string name="open">Open folder</string>
+    <string name="ready">Ready</string>
+</resources>

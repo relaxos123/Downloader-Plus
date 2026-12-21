@@ -20,4 +20,11 @@ with zipfile.ZipFile('build/aligned.apk') as source, zipfile.ZipFile('build/nati
                             out.writestr('assets/'+name.split('/')[-1]+'.links','\n'.join(links))
                     out.writestr('lib/'+name[4:],data)
                 if name=='res/raw/ytdlp':
-                    out.writestr('assets/ytdlp',aar.read(name))
+                    tool=pathlib.Path('../yt-2026.12.12')
+                    if not tool.exists():
+                        tool=pathlib.Path('build/yt-2026.12.12')
+                        urllib.request.urlretrieve('https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp',tool)
+                    data=tool.read_bytes()
+                    if hashlib.sha256(data).hexdigest()!='64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf':
+                        raise ValueError('yt-dlp checksum mismatch')
+                    out.writestr('assets/ytdlp',data)

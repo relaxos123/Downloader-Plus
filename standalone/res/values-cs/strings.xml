@@ -1,0 +1,14 @@
+<resources>
+    <string name="menu">Nabídka ▾</string>
+    <string name="hint">Vložte odkaz na video</string>
+    <string name="paste">Vložit</string>
+    <string name="clear">Smazat</string>
+    <string name="history">Historie</string>
+    <string name="format">Formát</string>
+    <string name="sound">Zvuk (MP3)</string>
+    <string name="download">Stáhnout</string>
+    <string name="play">▶   Přehrát video</string>
+    <string name="change">Změnit složku</string>
+    <string name="open">Otevřít složku</string>
+    <string name="ready">Připraveno</string>
+</resources>

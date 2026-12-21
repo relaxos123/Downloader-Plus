@@ -4,6 +4,21 @@ import java.util.LinkedHashSet;
 import java.net.URI;
 
 public final class Rules {
+    static String first(String text){
+        java.util.regex.Matcher m=java.util.regex.Pattern.compile("(?i)https?://[^\\s<>]+").matcher(text);
+        return m.find()?m.group().replaceFirst("[.,;!]+$",""):text.trim();
+    }
+    static int platform(String url){
+        try{
+            String host=URI.create(url).getHost();
+            if(host==null)return -1;
+            host=host.toLowerCase(java.util.Locale.ROOT);
+            if(host.matches("(.*[.])?(youtube[.]com|youtu[.]be|youtube-nocookie[.]com)"))return 0;
+            if(host.matches("(.*[.])?(instagram[.]com|instagr[.]am)"))return 1;
+            if(host.matches("(.*[.])?(facebook[.]com|fb[.]watch|fb[.]com)"))return 2;
+        }catch(IllegalArgumentException ignored){}
+        return -1;
+    }
     static String rename(String original,String stem) {
         String clean=stem.trim().replaceAll("[\\p{Cntrl}/\\\\:*?\"<>|]","_");
         if(clean.isEmpty() || clean.equals(".") || clean.equals("..")) return original;
