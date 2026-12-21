@@ -1,4 +1,4 @@
-# Downloader Plus Dev
+# Downloader Plus
 
 Samostatná vývojová aplikace pro Android 10+ na ARM64. Český a anglický text se volí podle jazyka systému. Projekt se sestavuje bez původního APK. Výstup slouží k soukromému testování.
 
@@ -17,4 +17,4 @@ package.py načte z Maven Central verzi 0.18.1 balíků io.github.junkfood02.you
 
 ## Testy
 
-RulesTest.java spouštějte s povolenými assertions (-ea). Ověřuje pořadí a duplicity odkazů, odmítnutí lokálního URI a zachování přípony. Podpora jednotlivých služeb závisí na verzi yt-dlp. Ukončená fronta se automaticky neobnovuje po ukončení procesu. Náhled se načítá po zadání podporovaného HTTPS odkazu. Před odesláním odkazu službě FDown, Snapinsta či SaveIG se vyžaduje samostatný souhlas. Jejich dostupnost nebyla ověřena. Grafické prostředky v res/layout a res/drawable vycházejí z návrhu vlastníka projektu pro aplikaci Plus. V rozbalovacím menu Nabídka je první přepínač Stahovat pouze přes Wi-Fi; kvalita MP3 (128, 192, 320 kb/s) se vybírá v rozbalovacím menu tlačítka MP3. Po uložení souboru aplikace nabídne dialog pro jeho přejmenování, přípona zůstane zachována.
+RulesTest.java spouštějte s povolenými assertions (-ea). Ověřuje pořadí a duplicity odkazů, odmítnutí lokálního URI a zachování přípony. Podpora jednotlivých služeb závisí na verzi yt-dlp. Ukončená fronta se automaticky neobnovuje po ukončení procesu. Náhled se načítá po zadání podporovaného HTTPS odkazu. Před odesláním odkazu službě FDown, Snapinsta či SaveIG se vyžaduje samostatný souhlas. Jejich dostupnost nebyla ověřena. Grafické prostředky v res/layout a res/drawable vycházejí z návrhu vlastníka projektu pro aplikaci Plus. V rozbalovacím menu Nabídka je první přepínač Stahovat pouze přes Wi-Fi; kvalita MP3 (128, 192, 320 kb/s) se vybírá v rozbalovacím menu tlačítka MP3. Po uložení souboru aplikace nabídne dialog pro jeho přejmenování, přípona zůstane zachována. Aplikace používá stejnou ikonu jako původní Downloader, tlačítko Nabídka má větší písmo a modré pozadí jako Cílová složka a spodní tlačítka jsou zarovnaná na stejnou výšku.

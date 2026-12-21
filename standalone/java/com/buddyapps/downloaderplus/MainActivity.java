@@ -25,7 +25,7 @@ public class MainActivity extends Activity {
     Handler handler=new Handler(Looper.getMainLooper());
     Preview previews;
     boolean renaming;
-    AlertDialog renameDialog;
+    Dialog renameDialog;
     static final int[] platforms={R.id.btnYoutube,R.id.btnInstagram,R.id.btnFacebook};
     int dp(int value){return Math.round(value*getResources().getDisplayMetrics().density);}
     void hide(){getSystemService(InputMethodManager.class).hideSoftInputFromWindow(input.getWindowToken(),0);}
@@ -156,21 +156,71 @@ public class MainActivity extends Activity {
         renaming=true;
         String original=item[1];
         EditText field=new EditText(this);
-        field.setSingleLine(true);
-        field.setText(original);
+        int dot=original.lastIndexOf('.');
+        String ext=dot>0?original.substring(dot):"";
+        Dialog dialog=new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        ScrollView scroll=new ScrollView(this);
+        LinearLayout box=new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20),dp(22),dp(20),dp(20));
+        scroll.addView(box);
+        GradientDrawable panel=new GradientDrawable();
+        panel.setColor(0xff12121e);
+        panel.setStroke(dp(1),0xff2e2e4a);
+        panel.setCornerRadius(dp(26));
+        dialog.getWindow().setBackgroundDrawable(panel);
+        TextView title=new TextView(this);
+        title.setText(tr("Přejmenovat soubor","Rename file"));
+        title.setTextSize(21);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextColor(0xffc6f833);
+        box.addView(title);
+        TextView note=new TextView(this);
+        note.setText(tr("Soubor je uložený.","File saved.")+(ext.isEmpty()?"":tr(" Přípona "," The ")+ext+tr(" zůstane zachována."," extension stays the same.")));
+        note.setTextSize(14);
+        note.setTextColor(0xffc5c5d8);
+        note.setPadding(0,dp(6),0,dp(16));
+        box.addView(note);
+        field.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        field.setMaxLines(3);
+        field.setText(dot>0?original.substring(0,dot):original);
         field.setHint(tr("Název souboru","File name"));
         field.setSelectAllOnFocus(true);
-        AlertDialog dialog=new AlertDialog.Builder(this)
-            .setTitle(tr("Přejmenovat stažený soubor?","Rename downloaded file?"))
-            .setMessage(tr("Soubor je uložený. Můžeš ho hned přejmenovat, přípona zůstane zachována.","The file is saved. You can rename it now; the extension will be kept."))
-            .setView(field)
-            .setNegativeButton(tr("Ponechat","Keep"),(d,i)->finishRename(null))
-            .setPositiveButton(tr("Přejmenovat","Rename"),null)
-            .setOnCancelListener(d->finishRename(null))
-            .create();
+        field.setTextSize(16);
+        field.setTextColor(Color.WHITE);
+        field.setHighlightColor(0x6641cf84);
+        field.setBackgroundResource(R.drawable.rounded_input);
+        field.setPadding(dp(14),dp(14),dp(14),dp(14));
+        box.addView(field);
+        LinearLayout row=new LinearLayout(this);
+        row.setPadding(0,dp(18),0,0);
+        box.addView(row);
+        Button keep=new Button(this), save=new Button(this);
+        keep.setText(tr("Ponechat","Keep"));
+        save.setText(tr("Přejmenovat","Rename"));
+        boolean stack=getResources().getConfiguration().screenWidthDp<360 || getResources().getConfiguration().fontScale>1.1f;
+        row.setOrientation(stack?LinearLayout.VERTICAL:LinearLayout.HORIZONTAL);
+        for(Button btn:new Button[]{keep,save}){
+            btn.setAllCaps(false);
+            btn.setTextSize(14);
+            btn.setTypeface(Typeface.DEFAULT_BOLD);
+            btn.setBackgroundTintList(null);
+            btn.setBackgroundResource(btn==save?R.drawable.rounded_button:R.drawable.rounded_input);
+            btn.setTextColor(btn==save?0xff0a1400:0xffeeeeff);
+            btn.setPadding(dp(5),dp(10),dp(5),dp(10));
+            btn.setMinHeight(dp(48));
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(stack?-1:0,-2,stack?0:btn==save?1.25f:1f);
+            if(btn==save){if(stack)lp.topMargin=dp(10);else lp.leftMargin=dp(10);}
+            row.addView(btn,lp);
+        }
+        dialog.setContentView(scroll);
+        dialog.getWindow().setLayout(Math.min(dp(460),getResources().getDisplayMetrics().widthPixels-dp(36)),-2);
+        dialog.setOnCancelListener(d->finishRename(null));
+        keep.setOnClickListener(v->dialog.cancel());
         renameDialog=dialog;
         dialog.setOnShowListener(d->{
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            save.setOnClickListener(v->{
                 String proposed=Rules.rename(original,field.getText().toString());
                 if(proposed.equals(original) || renameFile(item[0],proposed)){
                     finishRename(proposed.equals(original)?null:proposed);
@@ -287,7 +337,7 @@ public class MainActivity extends Activity {
             b.setBackgroundTintList(null);
             b.setBackground(pill);
             b.setMinHeight(dp(58));
-            b.setPadding(dp(24),dp(6),dp(24),dp(6));
+            b.setPadding(dp(6),dp(6),dp(6),dp(6));
             b.setTextSize(15);
         }
         if(!prefs.contains("lastAudio") && prefs.contains("last")){

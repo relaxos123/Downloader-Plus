@@ -47,7 +47,7 @@ public class Jobs extends Service {
         updateTime=now;
         PendingIntent open=PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE);
         startForeground(1,new Notification.Builder(this,"files").setSmallIcon(android.R.drawable.stat_sys_download)
-            .setContentTitle("Downloader Plus Dev").setContentText(s).setOnlyAlertOnce(true).setContentIntent(open).build());
+            .setContentTitle("Downloader Plus").setContentText(s).setOnlyAlertOnce(true).setContentIntent(open).build());
     }
     public int onStartCommand(Intent intent,int flags,int id){
         if(busy)return START_NOT_STICKY;
