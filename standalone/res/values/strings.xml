@@ -8,7 +8,7 @@
     <string name="sound">Audio (MP3)</string>
     <string name="download">Download</string>
     <string name="play">▶   Play video</string>
-    <string name="change">Change folder</string>
+    <string name="change">Target folder</string>
     <string name="open">Open folder</string>
     <string name="ready">Ready</string>
 </resources>

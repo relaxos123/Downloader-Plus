@@ -7,6 +7,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.*;
 import android.provider.DocumentsContract;
+import android.provider.MediaStore;
 import android.text.*;
 import android.view.*;
 import android.view.inputmethod.InputMethodManager;
@@ -23,6 +24,8 @@ public class MainActivity extends Activity {
     ProgressBar progress;
     Handler handler=new Handler(Looper.getMainLooper());
     Preview previews;
+    boolean renaming;
+    AlertDialog renameDialog;
     static final int[] platforms={R.id.btnYoutube,R.id.btnInstagram,R.id.btnFacebook};
     int dp(int value){return Math.round(value*getResources().getDisplayMetrics().density);}
     void hide(){getSystemService(InputMethodManager.class).hideSoftInputFromWindow(input.getWindowToken(),0);}
@@ -53,8 +56,11 @@ public class MainActivity extends Activity {
     void format(){
         boolean mp3=prefs.getBoolean("audio",false);
         int height=prefs.getInt("height",0);
+        int rate=prefs.getInt("rate",192);
         video.setText(height==0?"Video ▾":"Video · "+(height==2160?"4K":height+"p")+" ▾");
+        audio.setText("MP3 · "+rate+" kb/s ▾");
         video.setTextSize(13);
+        audio.setTextSize(13);
         style(video,!mp3);style(audio,mp3);
     }
     void select(int selected){
@@ -89,59 +95,113 @@ public class MainActivity extends Activity {
             format();return true;
         });popup.show();
     }
+    void chooseAudio(View anchor){
+        hide();
+        prefs.edit().putBoolean("audio",true).apply();
+        format();
+        PopupMenu popup=new PopupMenu(this,anchor);
+        for(int value:new int[]{128,192,320}){
+            popup.getMenu().add(2,value,0,value+" kb/s");
+        }
+        popup.getMenu().setGroupCheckable(2,true,true);
+        popup.getMenu().findItem(prefs.getInt("rate",192)).setChecked(true);
+        popup.setOnMenuItemClickListener(item->{
+            prefs.edit().putInt("rate",item.getItemId()).apply();
+            format();return true;
+        });popup.show();
+    }
     void menu(View anchor){
         hide();
         PopupMenu popup=new PopupMenu(this,anchor);
         String q=prefs.getString("pending","");
-        String[] names={tr("Fronta odkazů","Link queue")+" ("+(q.isEmpty()?0:q.split("\n").length)+")",
-            tr("Název příštího souboru","Next file name"),tr("Nastavení","Settings"),tr("O aplikaci","About")};
-        for(int i=0;i<names.length;i++)popup.getMenu().add(0,i,i,names[i]).setEnabled(!Jobs.busy||i==3);
+        MenuItem wifi=popup.getMenu().add(10,0,0,tr("Stahovat pouze přes Wi-Fi","Download over Wi-Fi only"));
+        wifi.setCheckable(true);
+        wifi.setChecked(prefs.getBoolean("wifi",false));
+        popup.getMenu().add(0,1,1,tr("Fronta odkazů","Link queue")+" ("+(q.isEmpty()?0:q.split("\n").length)+")").setEnabled(!Jobs.busy);
+        popup.getMenu().add(0,2,2,tr("O aplikaci","About"));
         popup.setOnMenuItemClickListener(item->{
             switch(item.getItemId()){
-                case 0: editor(true);break;
-                case 1: editor(false);break;
-                case 2: settings();break;
-                case 3: new AlertDialog.Builder(this).setTitle(names[3]).setMessage("Downloader Plus\n"+tr("Verze","Version")+" 1.1").setPositiveButton("OK",null).show();
+                case 0:
+                    boolean enabled=!prefs.getBoolean("wifi",false);
+                    prefs.edit().putBoolean("wifi",enabled).apply();
+                    show(enabled?tr("Stahování jen přes Wi-Fi zapnuto","Wi-Fi only downloads on"):tr("Stahování jen přes Wi-Fi vypnuto","Wi-Fi only downloads off"));
+                    break;
+                case 1: editor();break;
+                case 2: new AlertDialog.Builder(this).setTitle(tr("O aplikaci","About")).setMessage("Downloader Plus\n"+tr("Verze","Version")+" 1.1").setPositiveButton("OK",null).show();
             }
             return true;
         });popup.show();
     }
-    void editor(boolean queue){
+    void editor(){
         EditText field=new EditText(this);
-        field.setSingleLine(!queue);
-        field.setMaxLines(queue?7:1);
-        field.setHint(queue?tr("Jeden odkaz na řádek","One link per line"):tr("Prázdné pole ponechá původní název","Leave empty to keep the original name"));
-        field.setText(prefs.getString(queue?"pending":"stem",""));
-        AlertDialog dialog=new AlertDialog.Builder(this).setTitle(queue?tr("Fronta odkazů","Link queue"):tr("Název příštího souboru","Next file name"))
-            .setView(field).setNegativeButton(tr("Zpět","Back"),null).setPositiveButton(queue?tr("Spustit","Start"):tr("Uložit","Save"),null).create();
+        field.setMaxLines(7);
+        field.setHint(tr("Jeden odkaz na řádek","One link per line"));
+        field.setText(prefs.getString("pending",""));
+        AlertDialog dialog=new AlertDialog.Builder(this).setTitle(tr("Fronta odkazů","Link queue"))
+            .setView(field).setNegativeButton(tr("Zpět","Back"),null).setPositiveButton(tr("Spustit","Start"),null).create();
         dialog.show();
         dialog.getButton(-1).setOnClickListener(v->{
-            if(queue){
-                try{
-                    String list=Rules.queue(field.getText().toString());
-                    prefs.edit().putString("pending",list).apply();
-                    if(!list.isEmpty()){input.setText(list.split("\n")[0]);download(list);}
-                }catch(IllegalArgumentException ex){field.setError(tr("Zkontrolujte adresy","Check the links"));return;}
-            }else prefs.edit().putString("stem",field.getText().toString().trim()).apply();
+            try{
+                String list=Rules.queue(field.getText().toString());
+                prefs.edit().putString("pending",list).apply();
+                if(!list.isEmpty()){input.setText(list.split("\n")[0]);download(list);}
+            }catch(IllegalArgumentException ex){field.setError(tr("Zkontrolujte adresy","Check the links"));return;}
             dialog.dismiss();
         });
     }
-    void settings(){
-        LinearLayout form=new LinearLayout(this);
-        form.setOrientation(LinearLayout.VERTICAL);
-        form.setPadding(dp(16),dp(8),dp(16),0);
-        CheckBox wifi=new CheckBox(this);
-        wifi.setText(tr("Stahovat pouze přes Wi-Fi","Download over Wi-Fi only"));
-        wifi.setChecked(prefs.getBoolean("wifi",false));form.addView(wifi);
-        TextView title=new TextView(this);title.setText(tr("Kvalita MP3","MP3 quality"));form.addView(title);
-        RadioGroup rates=new RadioGroup(this);
-        for(int value:new int[]{128,192,320}){
-            RadioButton b=new RadioButton(this);b.setId(value);b.setText(value+" kb/s");rates.addView(b);
-            if(value==prefs.getInt("rate",192))rates.check(value);
+    void renameNext(){
+        if(renaming)return;
+        String[] item=Jobs.renames.peek();
+        if(item==null)return;
+        renaming=true;
+        String original=item[1];
+        EditText field=new EditText(this);
+        field.setSingleLine(true);
+        field.setText(original);
+        field.setHint(tr("Název souboru","File name"));
+        field.setSelectAllOnFocus(true);
+        AlertDialog dialog=new AlertDialog.Builder(this)
+            .setTitle(tr("Přejmenovat stažený soubor?","Rename downloaded file?"))
+            .setMessage(tr("Soubor je uložený. Můžeš ho hned přejmenovat, přípona zůstane zachována.","The file is saved. You can rename it now; the extension will be kept."))
+            .setView(field)
+            .setNegativeButton(tr("Ponechat","Keep"),(d,i)->finishRename(null))
+            .setPositiveButton(tr("Přejmenovat","Rename"),null)
+            .setOnCancelListener(d->finishRename(null))
+            .create();
+        renameDialog=dialog;
+        dialog.setOnShowListener(d->{
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+                String proposed=Rules.rename(original,field.getText().toString());
+                if(proposed.equals(original) || renameFile(item[0],proposed)){
+                    finishRename(proposed.equals(original)?null:proposed);
+                    dialog.dismiss();
+                }else field.setError(tr("Soubor se nepodařilo přejmenovat","Could not rename the file"));
+            });
+            field.requestFocus();
+            dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        });
+        dialog.show();
+    }
+    void finishRename(String newName){
+        if(!renaming)return;
+        Jobs.renames.poll();
+        renaming=false;
+        renameDialog=null;
+        if(newName!=null){
+            if(!Jobs.busy)Jobs.status=tr("Hotovo! ","Done! ")+newName;
+            show(tr("Přejmenováno: ","Renamed: ")+newName);
         }
-        form.addView(rates);
-        new AlertDialog.Builder(this).setTitle(tr("Nastavení","Settings")).setView(form).setNegativeButton(tr("Zpět","Back"),null)
-            .setPositiveButton(tr("Uložit","Save"),(d,i)->prefs.edit().putInt("rate",rates.getCheckedRadioButtonId()).putBoolean("wifi",wifi.isChecked()).apply()).show();
+    }
+    boolean renameFile(String uriString,String name){
+        try{
+            Uri uri=Uri.parse(uriString);
+            if(prefs.getString("folder","").isEmpty()){
+                ContentValues values=new ContentValues();
+                values.put(MediaStore.MediaColumns.DISPLAY_NAME,name);
+                return getContentResolver().update(uri,values,null,null)>0;
+            }
+            return DocumentsContract.renameDocument(getContentResolver(),uri,name)!=null;
+        }catch(Exception e){return false;}
     }
     void history(){
         String entries=prefs.getString("history",prefs.getString("links",""));
@@ -253,7 +313,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.openFolder).setOnClickListener(v->open(false));
         play.setOnClickListener(v->open(true));
         video.setOnClickListener(this::choose);
-        audio.setOnClickListener(v->{prefs.edit().putBoolean("audio",true).apply();format();hide();});
+        audio.setOnClickListener(this::chooseAudio);
         format();
         start.setOnClickListener(v->download(Rules.first(input.getText().toString())));
         controls=new LinearLayout(this);
@@ -285,6 +345,7 @@ public class MainActivity extends Activity {
         pause.setText(Jobs.paused?tr("Pokračovat","Resume"):tr("Pozastavit","Pause"));
         String path=Uri.parse(prefs.getString("folder","Download")).getLastPathSegment();
         folder.setText(path.substring(Math.max(path.lastIndexOf('/'),path.lastIndexOf(':'))+1));
+        renameNext();
         handler.postDelayed(this,500);
     }};
     protected void onResume(){super.onResume();Fallback.foreground=this;refresh.run();}

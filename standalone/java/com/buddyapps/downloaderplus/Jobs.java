@@ -19,6 +19,7 @@ public class Jobs extends Service {
         return "saved:"+p.getString("folder","")+"|"+url+"|"+mode;
     }
     static volatile String status="";
+    static final java.util.concurrent.ConcurrentLinkedQueue<String[]> renames=new java.util.concurrent.ConcurrentLinkedQueue<>();
     static volatile boolean busy, cancelled, paused;
     static volatile java.lang.Process process;
     static boolean cs(){return Locale.getDefault().getLanguage().equals("cs");}
@@ -203,7 +204,7 @@ public class Jobs extends Service {
             File[] files=work.listFiles(f->f.isFile()&&!f.getName().endsWith(".part")&&!f.getName().endsWith(".ytdl"));
             if(files==null || files.length!=1 || files[0].length()==0)throw new IOException(tr("Chybí výstup","Missing output"));
             File file=files[0];
-            String name=Rules.rename(file.getName(),links.length==1?p.getString("stem",""):"");
+            String name=file.getName();
             String mime=URLConnectionType(name,audio);
             ContentResolver resolver=getContentResolver();
             ContentValues values=new ContentValues();
@@ -221,7 +222,8 @@ public class Jobs extends Service {
             if(folder.isEmpty()){values.clear();values.put("is_pending",0);resolver.update(dest,values,null,null);}
             percent=100;
             if(queued)p.edit().putString("pending",remaining).apply();
-            p.edit().putBoolean("lastAudio",audio).putString(key,dest.toString()).putString("last",dest.toString()).putString("stem","").apply();
+            p.edit().putBoolean("lastAudio",audio).putString(key,dest.toString()).putString("last",dest.toString()).apply();
+            renames.add(new String[]{dest.toString(),name});
             status=tr("Hotovo! ","Done! ")+name;
         }
     }

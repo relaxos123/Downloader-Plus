@@ -8,7 +8,7 @@
     <string name="sound">Zvuk (MP3)</string>
     <string name="download">Stáhnout</string>
     <string name="play">▶   Přehrát video</string>
-    <string name="change">Změnit složku</string>
+    <string name="change">Cílová složka</string>
     <string name="open">Otevřít složku</string>
     <string name="ready">Připraveno</string>
 </resources>
