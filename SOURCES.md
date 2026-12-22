@@ -25,20 +25,25 @@ Java/Kotlin části obou AAR se nepoužívají – aplikace má vlastní zdrojov
 
 ## Termux recepty a upstream zdroje
 
-Nativní runtime v obou AAR byl sestaven z Termux balíčků. Odpovídající recepty odpovídají snímku repozitáře `termux/termux-packages` k commitu `beeaa5a6` (24. 9. 2025), kde jsou ověřené verze:
+Nativní runtime v obou AAR byl sestaven z Termux balíčků. Odpovídající recepty odpovídají snímku repozitáře `termux/termux-packages` k commitu `beeaa5a6` (24. 9. 2025) a pro libexpat 2.7.3 commitu `c855a09b4c` (25. 9. 2025). V tomto snímku jsou ověřené verze:
 
 - `packages/ffmpeg/build.sh` – FFmpeg 7.1.1, revision 6
 - `packages/python/build.sh` – Python 3.12.11, revision 1
 - `packages/openssl/build.sh` – OpenSSL 3.5.2
-- `packages/glib/build.sh` – GLib 2.86.0 (a další knihovny v tomto nebo blízkém snímku)
+- `packages/glib/build.sh` – GLib 2.86.0
+- `packages/libexpat/build.sh` – libexpat 2.7.3 (commit `c855a09b4c`)
+
+Přesný strojově čitelný seznam všech zdrojových archivů, jejich SHA-256 a odpovídajících receptů je v `SOURCE_MANIFEST.tsv` (70 řádků, z toho 4 balíčky jsou přímo součástí `termux-packages` a u `libc++` je uveden jen odkaz na NDK r28c, protože jde o Apache-2.0 bez povinnosti přikládat zdroj).
 
 Postup získání zdrojů:
 
 ```sh
 git clone https://github.com/termux/termux-packages.git
 cd termux-packages
-git checkout beeaa5a6
+git checkout beeaa5a6   # pro libexpat 2.7.3 pak c855a09b4c
 ```
+
+Zdrojový balík k vydání lze připravit skriptem `tools/make-source-bundle.sh`, který ověří všechny archivy podle `SOURCE_MANIFEST.tsv` a vytvoří `Downloader-Plus-<verze>-sources.tar.gz`.
 
 Konkrétní recepty a upstream tarbally (s SHA-256 v `TERMUX_PKG_SHA256`):
 

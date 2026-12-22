@@ -31,7 +31,7 @@ Python 3.12.11 (PSF-2.0) a standardní knihovna. V `site-packages` jsou pouze `m
 | libandroid-support.so | 29 | Apache-2.0, MIT |
 | libandroid-posix-semaphore.so | 0.1 | MIT |
 | libffi.so | 3.4.7 | MIT |
-| libexpat.so.1.11.1 | 2.7.1 | MIT |
+| libexpat.so.1.11.1 | 2.7.3 | MIT |
 | liblzma.so.5.8.1 | 5.8.1 | LGPL-2.1-or-later / GPL-2.0-or-later / GPL-3.0-or-later |
 | libsqlite3.so.3.50.4 | 3.50.4 | Public Domain |
 | libz.so.1.3.1 | 1.3.1 | Zlib |
@@ -52,7 +52,7 @@ Externí knihovny přibalené pro FFmpeg:
 
 | Knihovna | Verze | Licence |
 |---|---|---|
-| libaom | 3.12.1 | BSD-2-Clause |
+| libaom | 3.13.1 | BSD-2-Clause |
 | libass | 0.17.4 | ISC |
 | libbluray | 1.3.4 | LGPL-2.1-or-later |
 | libbrotli (common, dec, enc) | 1.1.0 | MIT |
@@ -62,26 +62,26 @@ Externí knihovny přibalené pro FFmpeg:
 | libffi | 3.4.7 | MIT |
 | libfftw3, libfftw3f, libfftw3l, libfftw3_threads, libfftw3f_threads, libfftw3l_threads | 3.3.10 | GPL-2.0-or-later |
 | libfontconfig | 2.17.1 | MIT |
-| libfreetype | 2.13.3 | FTL nebo GPL-2.0-or-later |
+| libfreetype | 2.14.1 | FTL nebo GPL-2.0-or-later |
 | libfribidi | 1.0.16 | LGPL-2.1-or-later |
 | libgirepository-2.0, libgio-2.0, libglib-2.0, libgmodule-2.0, libgobject-2.0, libgthread-2.0 + typeliby | 2.86.0 | LGPL-2.1-or-later |
 | libgme (game-music-emu) | 0.6.4 | LGPL-2.1-or-later |
 | libgmp, libgmpxx | 6.3.0 | LGPL-3.0-or-later nebo GPL-2.0-or-later |
 | libgnutls, libgnutls-dane, libgnutlsxx | 3.8.10 | LGPL-2.1-or-later |
-| libgraphite2 | 1.3.x | LGPL-2.1-or-later nebo MPL-2.0 nebo GPL-2.0-only |
-| libharfbuzz, libharfbuzz-cairo, libharfbuzz-gobject, libharfbuzz-subset | 11.4.5 | MIT |
-| libhogweed, libnettle | 3.10.x | LGPL-3.0-or-later nebo GPL-2.0-or-later |
+| libgraphite2 | 1.3.14 | LGPL-2.1-or-later nebo MPL-2.0 nebo GPL-2.0-only |
+| libharfbuzz, libharfbuzz-cairo, libharfbuzz-gobject, libharfbuzz-subset | 11.5.1 | MIT |
+| libhogweed, libnettle | 3.10.2 | LGPL-3.0-or-later nebo GPL-2.0-or-later |
 | libiconv | 1.18 | LGPL-2.1-or-later |
 | libidn2 | 2.3.8 | LGPL-3.0-or-later nebo GPL-2.0-or-later |
 | liblcms2 | 2.17 | MIT |
 | liblzma | 5.8.1 | LGPL-2.1-or-later / GPL-2.0-or-later / GPL-3.0-or-later |
 | libmp3lame | 3.100 | LGPL-2.0-or-later |
-| libmpg123, libout123, libsyn123 | 1.32.x | LGPL-2.1-or-later |
+| libmpg123, libout123, libsyn123 | 1.33.2 | LGPL-2.1-or-later |
 | libogg | 1.3.6 | BSD-3-Clause |
 | libopencore-amrnb, libopencore-amrwb | 0.1.6 | Apache-2.0 |
-| libopenmpt | 0.8.2 | BSD-3-Clause |
+| libopenmpt | 0.8.3 | BSD-3-Clause |
 | libopus | 1.5.2 | BSD-3-Clause |
-| libpcre2-8, libpcre2-16, libpcre2-32, libpcre2-posix | 10.x | BSD-3-Clause |
+| libpcre2-8, libpcre2-16, libpcre2-32, libpcre2-posix | 10.46 | BSD-3-Clause |
 | libpng16 | 1.6.50 | libpng-2.0 |
 | librav1e | 0.8.1 | BSD-2-Clause |
 | librubberband, librubberband-jni | 4.0.0 | GPL-2.0-or-later |
@@ -89,7 +89,7 @@ Externí knihovny přibalené pro FFmpeg:
 | libsodium | 1.0.20 | ISC |
 | libsoxr, libsoxr-lsr | 0.1.3 | LGPL-2.1-or-later |
 | libsrt | 1.5.4 | MPL-2.0 |
-| libssh | 0.11.2 | LGPL-2.1-or-later |
+| libssh | 0.11.3 | LGPL-2.1-or-later |
 | libSvtAv1Enc (SVT-AV1) | 3.1.2 | BSD-3-Clause-Clear |
 | libtheora, libtheoradec, libtheoraenc | 1.2.0 | BSD-3-Clause |
 | libudfread | 1.1.2 | LGPL-2.1-or-later |
@@ -103,13 +103,13 @@ Externí knihovny přibalené pro FFmpeg:
 | libwebp, libwebpdecoder, libwebpdemux, libwebpmux, libsharpyuv | 1.6.0 | BSD-3-Clause |
 | libx264 | 0.164.3191 | GPL-2.0-or-later |
 | libx265 | 4.1 | GPL-2.0-or-later |
-| libxml2 | 2.14.5 | MIT |
+| libxml2 | 2.14.6 | MIT |
 | libxvidcore | 1.3.7 | GPL-2.0-or-later |
 | libz | 1.3.1 | Zlib |
 | libzimg | 3.0.6 | WTFPL |
 | libzmq | 4.3.5 | MPL-2.0 |
 | libandroid-glob | 0.6 | BSD-3-Clause |
-| libOpenCL (ocl-icd) | 2.3.3 | BSD-2-Clause |
+| libOpenCL (ocl-icd) | 2.3.4 | BSD-2-Clause |
 | libandroid.so, libmediandk.so, libOpenSLES.so | libandroid-stub 28c (Termux) | NCSA |
 
 Poznámky:
