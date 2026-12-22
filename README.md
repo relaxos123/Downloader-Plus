@@ -4,6 +4,17 @@ Jednoduchá česká/anglická aplikace pro Android na stahování videí a přev
 
 **English version below.**
 
+## Ukázky / Screenshots
+
+Ukázky českého rozhraní (testovací video „Me at the zoo“). / Czech UI screenshots (using the public “Me at the zoo” test video).
+
+<p>
+<img src="docs/screenshots/main.jpg" width="200" alt="Hlavní obrazovka / Main screen">
+<img src="docs/screenshots/preview.jpg" width="200" alt="Náhled videa / Video preview">
+<img src="docs/screenshots/quality.jpg" width="200" alt="Výběr kvality videa / Video quality menu">
+<img src="docs/screenshots/menu.jpg" width="200" alt="Nabídka / Menu">
+</p>
+
 ## Funkce
 
 - Stahování videa a zvuku (MP3) ze služeb podporovaných nástrojem yt-dlp.
