@@ -90,7 +90,7 @@ with tarfile.open(src) as archive:
 PYEOF
 
 # 3. Zdrojový kód aplikace (bez .git a bez závislostí)
-for item in standalone licenses tools SOURCE_MANIFEST.tsv SOURCES.md THIRD_PARTY_NOTICES.md LICENSE; do
+for item in standalone licenses tools SOURCE_MANIFEST.tsv SOURCES.md THIRD_PARTY_NOTICES.md LICENSE README.md; do
     cp -a "$ROOT/$item" "$STAGE/app/"
 done
 
