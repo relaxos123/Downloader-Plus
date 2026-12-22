@@ -7,6 +7,12 @@ public class RulesTest {
         assert Rules.platform("https://fb.watch/abc")==2;
         assert Rules.platform("https://facebook.com.invalid/test")==-1;
         assert Rules.first("Sdílet https://youtu.be/abc text").equals("https://youtu.be/abc");
+        String link="https://example.org/a(b)";
+        assert Rules.first("("+link+")").equals(link);
+        assert Rules.first("„"+link+"“.").equals(link);
+        assert Rules.first(link).equals(link);
+        assert Rules.first("("+link).equals(link);
+        assert Rules.first("Text “"+link+"”").equals(link);
         assert Rules.rename("video.mp4","Píseň").equals("Píseň.mp4");
         assert Rules.rename("x.mp3","test.mp3").equals("test.mp3");
         assert Rules.rename("x.mp3","").equals("x.mp3");

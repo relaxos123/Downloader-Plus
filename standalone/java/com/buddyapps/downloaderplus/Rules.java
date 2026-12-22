@@ -6,7 +6,22 @@ import java.net.URI;
 public final class Rules {
     static String first(String text){
         java.util.regex.Matcher m=java.util.regex.Pattern.compile("(?i)https?://[^\\s<>]+").matcher(text);
-        return m.find()?m.group().replaceFirst("[.,;!]+$",""):text.trim();
+        if(!m.find()) return text.trim();
+        String url=m.group().replaceFirst("[.,;!]+$","");
+        if(m.start()==0) return url;
+        char before=text.charAt(m.start()-1);
+        if((before=='„' && url.endsWith("“")) ||
+           (before=='“' && url.endsWith("”")))
+            return url.substring(0,url.length()-1);
+        if(before=='(' && url.endsWith(")")){
+            int depth=0;
+            for(int i=0;i<url.length()-1;i++){
+                if(url.charAt(i)=='(') depth++;
+                if(url.charAt(i)==')') depth--;
+            }
+            if(depth==0) return url.substring(0,url.length()-1);
+        }
+        return url;
     }
     static int platform(String url){
         try{
