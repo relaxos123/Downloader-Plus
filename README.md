@@ -17,7 +17,7 @@ Jednoduchá česká/anglická aplikace pro Android na stahování videí a přev
 
 ## Instalace
 
-Stáhněte APK z vydání (Releases), případně použijte stažené APK ve složce Stažené soubory → Buddy. APK je podepsané vlastním podpisovým klíčem; pro instalaci musí Android povolit instalaci z daného zdroje. Zdrojové kódy a postup sestavení jsou v [`standalone/README.md`](standalone/README.md).
+Stáhněte APK z vydání (Releases). APK je podepsané vlastním podpisovým klíčem; pro instalaci musí Android povolit instalaci z daného zdroje. Zdrojové kódy a postup sestavení jsou v [`standalone/README.md`](standalone/README.md).
 
 ## Oprávnění a soukromí
 
@@ -58,7 +58,7 @@ A simple Czech/English Android app for downloading videos and converting them to
 
 ## Install
 
-Download the APK from Releases (or from the phone's Downloads → Buddy folder). The APK is signed with the project's own key; Android must allow installing from the app you open it with. Sources and build steps are in [`standalone/README.md`](standalone/README.md).
+Download the APK from Releases. The APK is signed with the project's own key; Android must allow installing from the app you open it with. Sources and build steps are in [`standalone/README.md`](standalone/README.md).
 
 ## Permissions and privacy
 

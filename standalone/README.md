@@ -4,7 +4,7 @@ Samostatná aplikace pro Android 10+ na ARM64. Český a anglický text se volí
 
 ## Sestavení
 
-V čistém adresáři použijte JDK 11, Android SDK 36, aapt2, d8, zipalign, apksigner a Python 3. Nastavte ANDROID_JAR, SIGNING_KEY a PASSWORD_FILE na místní cesty a spusťte sh build-source.sh. V Buddy lze použít bash assemble.sh v nové pracovní kopii. Výstupem je build/DownloaderPlus.apk. Klíče a hesla patří mimo projekt.
+V čistém adresáři použijte JDK 11, Android SDK 36, aapt2, d8, zipalign, apksigner a Python 3. Nastavte ANDROID_JAR, SIGNING_KEY a PASSWORD_FILE na místní cesty a spusťte sh build-source.sh. Zkratka sh assemble.sh volá build-source.sh se stejnými proměnnými prostředí. Výstupem je build/DownloaderPlus.apk. Klíče a hesla patří mimo projekt.
 
 ## Licence a původ
 
