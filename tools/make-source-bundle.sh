@@ -89,10 +89,12 @@ with tarfile.open(src) as archive:
     archive.extractall(dst, members=keep, filter='data')
 PYEOF
 
-# 3. Zdrojový kód aplikace (bez .git a bez závislostí)
-for item in standalone licenses tools SOURCE_MANIFEST.tsv SOURCES.md THIRD_PARTY_NOTICES.md LICENSE README.md; do
-    cp -a "$ROOT/$item" "$STAGE/app/"
-done
+# 3. Zdrojový kód aplikace (bez .git, sestavení, APK a závislostí)
+( cd "$ROOT" && tar -cf - \
+    --exclude 'standalone/build' --exclude 'standalone/build/*' --exclude 'standalone/build-*/*' \
+    --exclude '*.apk' --exclude '*.idsig' --exclude '*.jks' --exclude '*.aar' \
+    standalone licenses tools SOURCE_MANIFEST.tsv SOURCES.md THIRD_PARTY_NOTICES.md LICENSE README.md ) \
+  | ( cd "$STAGE/app" && tar -xf - )
 
 cat > "$STAGE/README-SOURCES.md" <<EOF
 # Downloader Plus ${VER} – zdrojový balík
